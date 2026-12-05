@@ -7,6 +7,8 @@ const GROUPS = [
       { name: 'GitHub repository', url: REPO, why: 'All the code, docs and history.' },
       { name: 'Problem statement', url: `${REPO}/blob/main/docs/problem.md`, why: 'The business, the manual process and what version 1 must do.' },
       { name: 'Pricing rules', url: `${REPO}/blob/main/docs/pricing-rules.md`, why: 'Every rule the quote engine applies.' },
+      { name: 'Market research', url: `${REPO}/tree/main/docs/research`, why: 'Pricing benchmarks, customers, competitors, licensing, tax and risks.' },
+      { name: 'Agent team', url: `${REPO}/blob/main/docs/agent-team.md`, why: 'The agents that build and maintain this app.' },
       { name: 'App README', url: `${REPO}/blob/main/app/README.md`, why: 'How to run, test and deploy the app.' },
     ],
   },

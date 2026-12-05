@@ -11,6 +11,13 @@ Context for the app in `app/` and for the agent team in `.claude/`.
 | [problem.md](problem.md) | The business, the manual process today, and what version 1 must do |
 | [pricing-rules.md](pricing-rules.md) | Every pricing rule the quote engine applies, with the numbers |
 
+## The team
+
+| File | What it covers |
+| --- | --- |
+| [agent-team.md](agent-team.md) | The 15 agents, their models, personalities and the 20 shared skills |
+| [how-to-talk-to-your-experts.md](how-to-talk-to-your-experts.md) | How to ask one expert or the whole team, with ready-made prompts |
+
 ## Research
 
 | File | Main finding |

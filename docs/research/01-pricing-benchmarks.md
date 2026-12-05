@@ -25,7 +25,7 @@ Consumer guides quote **per square foot of floor**. The app prices **per square 
 | Example (app rules, standard paint) | App price | Per sq ft of floor | Published range |
 | --- | --- | --- | --- |
 | 12 × 12 room, walls only, 1 door, 1 window (396 sq ft of wall) | $733 | $5.09 | $4–$6 |
-| Same room, walls + ceiling + trim | $1,075 | $7.47 | $4–$6 + ceiling $1–$6 |
+| Same room, walls + ceiling + trim | $985 | $6.84 | $4–$6 + ceiling $1–$6 |
 | 2,250 sq ft stucco exterior with pressure washing | $6,750 | $3.00 | $3.50–$9.00 (South Florida) |
 
 **Conclusions for the pricing analyst:**
