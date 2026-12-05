@@ -1,10 +1,23 @@
 # Docs: Palmetto Coat quote generator
 
-Context for the app in `app/` and for the agent team that will be built later.
+Context for the app in `app/` and for the agent team in `.claude/`.
+
+**Note:** Palmetto Coat Painting Co. is a fictional business made up to give the app realistic requirements. The research below is real, from public web sources, as of December 2026.
+
+## The product
 
 | File | What it covers |
 | --- | --- |
 | [problem.md](problem.md) | The business, the manual process today, and what version 1 must do |
 | [pricing-rules.md](pricing-rules.md) | Every pricing rule the quote engine applies, with the numbers |
 
-**Note:** Palmetto Coat Painting Co. is a fictional business made up to give the app realistic requirements. Every price in these docs is an assumption, not market research. The research step (step 3 of the guide) has not been done yet.
+## Research
+
+| File | Main finding |
+| --- | --- |
+| [research/01-pricing-benchmarks.md](research/01-pricing-benchmarks.md) | App rates match Miami ranges; the exterior rate is low and has no condition multiplier |
+| [research/02-customers.md](research/02-customers.md) | 70.6% of Miami-Dade is Hispanic: Spanish proposals are the biggest gap |
+| [research/03-competitors-and-tools.md](research/03-competitors-and-tools.md) | Paid estimating tools cost about $30–$150 a month |
+| [research/04-licensing-and-compliance.md](research/04-licensing-and-compliance.md) | County certificate of competency required; lead paint rules for pre-1978 homes |
+| [research/05-sales-tax.md](research/05-sales-tax.md) | The painter pays tax on materials and does not charge the client sales tax |
+| [research/06-risks.md](research/06-risks.md) | Ranked risks and what to do about each |

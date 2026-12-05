@@ -47,4 +47,4 @@ The rush fee and both discounts are each calculated on the same subtotal (rooms 
 - **Deposit:** 30% of the total, due on acceptance. The balance is due on completion.
 - **Quote valid for:** 30 days from the issue date.
 - **Estimated duration:** painted area ÷ 160 sq ft per painter-hour gives labor hours, plus 1 hour per door and 1 hour per 40 ft of trim. Divide by one crew (2 painters × 8 hours a day) and round up to whole days, minimum 1 day.
-- **Sales tax:** not shown. Whether Florida sales tax applies to this kind of contract is an open question for an accountant.
+- **Sales tax:** not shown. Under Florida Rule 12A-1.051 the contractor pays tax on materials and does not charge the client; see [research/05-sales-tax.md](research/05-sales-tax.md). An accountant should confirm.
