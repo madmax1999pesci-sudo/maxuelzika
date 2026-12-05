@@ -115,6 +115,8 @@ select.status.sent { background: #e8f0fe; }
 .p-table tfoot td:first-child { text-align: right; }
 .p-table tr.grand td { font-size: 1.2rem; font-weight: 700; color: var(--green) !important; border-top: 2px solid var(--green); padding-top: 0.6rem; }
 .p-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.lien p { text-transform: uppercase; font-weight: 700; font-size: 12pt; border: 2px solid var(--ink); padding: 0.8rem; }
+code { background: #0000000d; padding: 0 0.25rem; border-radius: 4px; }
 .p-sign { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 3rem; }
 .p-sign .line { display: block; border-bottom: 1px solid var(--ink); height: 2.5rem; }
 .p-sign small { color: var(--muted); }

@@ -33,8 +33,8 @@ export function deleteQuote(id) {
   writeQuotes(loadQuotes().filter((q) => q.id !== id));
 }
 
-export function nextQuoteNumber() {
+export function nextQuoteNumber(createdAt = new Date()) {
   const n = Number(localStorage.getItem(COUNTER) || '0') + 1;
   localStorage.setItem(COUNTER, String(n));
-  return `PC-${new Date().getFullYear()}-${String(n).padStart(4, '0')}`;
+  return `PC-${new Date(createdAt).getFullYear()}-${String(n).padStart(4, '0')}`;
 }

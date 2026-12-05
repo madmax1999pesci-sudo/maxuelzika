@@ -1,6 +1,6 @@
 # Pricing benchmarks: Miami painting
 
-**Researched:** 2026-12-05. **Finding:** the app's pricing rules land inside published Miami ranges once you convert wall area to floor area, so no rate changes are needed.
+**Researched:** 2026-12-05. **Finding:** interior rates land inside published Miami ranges once you convert wall area to floor area; the exterior rate was below the South Florida floor and was raised to $3.25 (standard) and $3.80 (premium) in version 1.1.
 
 ## Published ranges
 
@@ -26,10 +26,13 @@ Consumer guides quote **per square foot of floor**. The app prices **per square 
 | --- | --- | --- | --- |
 | 12 × 12 room, walls only, 1 door, 1 window (396 sq ft of wall) | $733 | $5.09 | $4–$6 |
 | Same room, walls + ceiling + trim | $985 | $6.84 | $4–$6 + ceiling $1–$6 |
-| 2,250 sq ft stucco exterior with pressure washing | $6,750 | $3.00 | $3.50–$9.00 (South Florida) |
+| 2,250 sq ft stucco exterior with pressure washing (v1: $2.75 rate) | $6,750 | $3.00 | $3.50–$9.00 (South Florida) |
+| Same exterior at the v1.1 rate of $3.25 | $7,875 | $3.50 | $3.50–$9.00 (South Florida) |
 
 **Conclusions for the pricing analyst:**
 
 - Interior rates sit in the middle of the Miami range. Keep them.
-- The exterior rate is at the low end for South Florida. Prep is 30–50% of exterior cost in Florida ([AskDoss](https://askdoss.com/how-much-does-house-painting-cost-in-florida-in-2026/)), so a "poor condition" multiplier for exteriors (now missing) is the most useful addition.
+- The exterior rate was below the South Florida range; version 1.1 raised it to $3.25 and added an exterior condition multiplier.
+- Caveat: the source may quote per sq ft of home rather than of wall, in which case the old rate was closer to market than it looked.
+- Old note: the exterior rate is at the low end for South Florida. Prep is 30–50% of exterior cost in Florida ([AskDoss](https://askdoss.com/how-much-does-house-painting-cost-in-florida-in-2026/)), so a "poor condition" multiplier for exteriors (now missing) is the most useful addition.
 - Stucco repair is priced separately in the market ($8–$50 per sq ft). The app has no line for it. Proposal terms already say repairs are quoted separately.

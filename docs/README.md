@@ -18,6 +18,13 @@ Context for the app in `app/` and for the agent team in `.claude/`.
 | [agent-team.md](agent-team.md) | The 15 agents, their models, personalities and the 20 shared skills |
 | [how-to-talk-to-your-experts.md](how-to-talk-to-your-experts.md) | How to ask one expert or the whole team, with ready-made prompts |
 
+## Reviews and plans
+
+| File | What it covers |
+| --- | --- |
+| [reviews/2026-12-05-team-review.md](reviews/2026-12-05-team-review.md) | QA, security, pricing and compliance review of version 1, and what was fixed in 1.1 |
+| [requirements/v2.md](requirements/v2.md) | The version 2 plan |
+
 ## Research
 
 | File | Main finding |

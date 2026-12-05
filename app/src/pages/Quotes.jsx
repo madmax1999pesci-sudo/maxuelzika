@@ -17,7 +17,7 @@ export default function Quotes() {
   const shown = filter === 'all' ? quotes : quotes.filter((q) => q.status === filter);
 
   const duplicate = (q) => {
-    saveQuote({ ...q, id: uid(), number: nextQuoteNumber(), status: 'draft', createdAt: new Date().toISOString() });
+    saveQuote({ ...q, id: uid(), number: nextQuoteNumber(), status: 'draft', createdAt: new Date().toISOString(), total: priceQuote(q).total });
     refresh();
   };
   const remove = (q) => {

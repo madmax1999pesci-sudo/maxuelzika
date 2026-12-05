@@ -29,6 +29,9 @@ function RoomCard({ room, index, grade, onChange, onRemove, onDuplicate, canRemo
   const set = (k) => (e) => onChange({ ...room, [k]: e.target.value });
   const flag = (k) => (v) => onChange({ ...room, [k]: v });
   const priced = priceRoom(room, grade);
+  const bad = [];
+  for (const [k, label] of [['length', 'length'], ['width', 'width'], ['height', 'ceiling']]) if (Number(room[k]) < 0) bad.push(`${label} can't be negative`);
+  for (const k of ['doors', 'windows']) if (room[k] !== '' && (Number(room[k]) < 0 || !Number.isInteger(Number(room[k])))) bad.push(`${k} must be a whole number`);
   return (
     <div className="card room">
       <div className="room-head">
@@ -57,6 +60,7 @@ function RoomCard({ room, index, grade, onChange, onRemove, onDuplicate, canRemo
           </select>
         </label>
       </div>
+      {bad.length > 0 && <p className="error small" role="alert">Check this room: {bad.join(', ')}.</p>}
       {priced.notes.length > 0 && <p className="muted small">Includes: {priced.notes.join(', ')}</p>}
       <div className="row end">
         <button type="button" className="link" onClick={onDuplicate}>Duplicate</button>
@@ -71,6 +75,7 @@ export default function QuoteForm({ id }) {
   const [error, setError] = useState('');
   const price = useMemo(() => priceQuote(quote), [quote]);
   const existing = id && getQuote(id);
+  const revised = !!existing && existing.status !== 'draft' && existing.total !== price.total;
 
   if (id && !existing) {
     return <div className="card"><h2>Quote not found</h2><p>It may have been deleted from this browser.</p><a href="#/">Back to quotes</a></div>;
@@ -94,7 +99,7 @@ export default function QuoteForm({ id }) {
       setError('The quote is empty. Add at least one room or exterior area to paint.');
       return;
     }
-    const saved = saveQuote({ ...quote, number: quote.number || nextQuoteNumber(), total: price.total });
+    const saved = saveQuote({ ...quote, number: quote.number || nextQuoteNumber(quote.createdAt), total: price.total, status: revised ? 'draft' : quote.status });
     go(`/proposal/${saved.id}`);
   };
 
@@ -150,6 +155,14 @@ export default function QuoteForm({ id }) {
           {quote.exterior.enabled && (
             <div className="grid g2">
               <Field label="Exterior wall area (sq ft)"><input type="number" min="0" value={quote.exterior.sqft} onChange={(e) => setExt({ sqft: e.target.value })} /></Field>
+              <label className="field">
+                <span>Surface condition</span>
+                <select value={quote.exterior.condition || 'good'} onChange={(e) => setExt({ condition: e.target.value })}>
+                  <option value="good">Good</option>
+                  <option value="fair">Fair (+15%)</option>
+                  <option value="poor">Poor (+35%)</option>
+                </select>
+              </label>
               <Check label="Pressure wash first" checked={quote.exterior.pressureWash} onChange={(v) => setExt({ pressureWash: v })} />
             </div>
           )}
@@ -172,6 +185,7 @@ export default function QuoteForm({ id }) {
           <div className="row wrap">
             <Check label={`Rush start within 7 days (+${RULES.rushPct * 100}%)`} checked={quote.rush} onChange={(v) => set({ rush: v })} />
             <Check label={`Repeat customer (−${RULES.repeatCustomerPct * 100}%)`} checked={quote.repeatCustomer} onChange={(v) => set({ repeatCustomer: v })} />
+            <Check label={`Home built before 1978 (lead-safe work, +${RULES.leadSafe.pct * 100}% of interior, min ${money0(RULES.leadSafe.minimum)})`} checked={quote.pre1978} onChange={(v) => set({ pre1978: v })} />
           </div>
           <Field label="Notes for the client">
             <textarea rows="3" value={quote.notes} onChange={(e) => set({ notes: e.target.value })} placeholder="Colors to be confirmed at the start of the job. Furniture moved by the client." />
@@ -191,12 +205,15 @@ export default function QuoteForm({ id }) {
             {price.adjustments.map((a, i) => (
               <tr key={`a${i}`}><td>{a.label}</td><td className="num">{money(a.amount)}</td></tr>
             ))}
+            {price.minimumApplied && <tr><td>Minimum job charge</td><td className="num">{money(RULES.minimumJob)}</td></tr>}
+            {price.travel && <tr><td>{price.travel.label}</td><td className="num">{money(price.travel.amount)}</td></tr>}
           </tbody>
         </table>
-        {price.minimumApplied && <p className="note">Raised to the {money0(RULES.minimumJob)} minimum job.</p>}
+        {price.minimumApplied && <p className="note">Work raised to the {money0(RULES.minimumJob)} minimum job; travel is added on top.</p>}
         {price.extraDiscountCapped && <p className="note">Extra discount capped at {RULES.maxExtraDiscountPct * 100}%.</p>}
         <div className="total"><span>Total</span><strong>{money0(price.total)}</strong></div>
         <p className="muted small">Deposit {money0(price.deposit)} · about {price.days} crew day{price.days === 1 ? '' : 's'}</p>
+        {revised && <p className="note">This quote was already {existing.status}. Saving the new price marks it as a draft so you can send it again.</p>}
         {error && <p className="error" role="alert">{error}</p>}
         <button type="button" className="primary block" onClick={save}>Save and view proposal</button>
         <a className="block center small" href="#/">Cancel</a>

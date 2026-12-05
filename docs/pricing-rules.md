@@ -18,7 +18,7 @@ The quote engine (`app/src/pricing/`) applies these rules in this order. Every n
 | Ceilings, per sq ft | $1.25 | $1.55 |
 | Trim and baseboards, per linear ft | $1.50 | $1.85 |
 | Doors (both sides), each | $85 | $105 |
-| Stucco exterior, per sq ft | $2.75 | $3.30 |
+| Stucco exterior, per sq ft | $3.25 | $3.80 |
 | Pressure washing before exterior paint, per sq ft | $0.25 | $0.25 |
 
 ## 3. Room adjustments
@@ -28,6 +28,7 @@ The quote engine (`app/src/pricing/`) applies these rules in this order. Every n
 | Surface condition: good / fair / poor | × 1.00 / × 1.15 / × 1.35 on that room (extra prep: patching, sanding, priming) |
 | Ceiling higher than 10 ft | +20% on that room (ladders and scaffolding) |
 | Dark-to-light color change | +10% on that room's walls (extra coat) |
+| Exterior surface condition: good / fair / poor | × 1.00 / × 1.15 / × 1.35 on the stucco line (not on pressure washing) |
 
 ## 4. Job adjustments
 
@@ -37,10 +38,13 @@ The quote engine (`app/src/pricing/`) applies these rules in this order. Every n
 | Rush start (within 7 days) | +15% of the subtotal |
 | Repeat customer | −5% of the subtotal |
 | Extra discount | Up to 10% of the subtotal; anything higher is capped at 10% |
-| Minimum job | A total below $950 is raised to $950 |
+| Home built before 1978 | +15% of interior room work, at least $150 (lead-safe work practices; an assumption, not market data) |
+| Minimum job | Work (after rush, discounts and lead-safe) below $950 is raised to $950 |
 | Rounding | Final total rounded to the nearest $5 |
 
-The rush fee and both discounts are each calculated on the same subtotal (rooms + exterior). Travel is added after them.
+The rush fee and both discounts are each calculated on the same subtotal (rooms + exterior). Order: subtotal → rush, discounts, lead-safe → $950 minimum → travel → round to $5. Travel is added **after** the minimum, so a small job in zone C costs $950 + $200 = $1,150. An empty quote is $0 with no fees.
+
+Inputs are capped so a typo or a crafted link can't produce absurd totals: 200 ft per dimension, 50 doors or windows per room, 50,000 sq ft of exterior, 100 rooms.
 
 ## 5. Payment and timeline
 

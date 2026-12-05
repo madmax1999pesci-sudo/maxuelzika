@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { priceQuote, validUntil } from '../pricing/engine.js';
 import { RULES } from '../pricing/rules.js';
-import { BRAND } from '../brand.js';
+import { BRAND, LIEN_NOTICE_THRESHOLD, missingSetup } from '../brand.js';
 import { money, money0, date } from '../lib/format.js';
 import { saveQuote } from '../lib/storage.js';
 import { shareUrl } from '../lib/share.js';
@@ -11,7 +11,7 @@ export default function Proposal({ quote: initial, shared = false }) {
   const [quote, setQuote] = useState(initial);
   const [copied, setCopied] = useState('');
 
-  if (!quote) {
+  if (!quote || (shared && priceQuote(quote).total === 0)) {
     return (
       <div className="card">
         <h2>Proposal not found</h2>
@@ -57,6 +57,12 @@ export default function Proposal({ quote: initial, shared = false }) {
         </div>
       </div>
       {copied && <p className="note no-print" role="status">{copied}</p>}
+      {!shared && missingSetup(price.total).length > 0 && (
+        <p className="note no-print">Before sending to a real client, add to <code>app/src/brand.js</code>: {missingSetup(price.total).join('; ')}.</p>
+      )}
+      {shared && (
+        <p className="note">To accept this proposal from {BRAND.name}, or to confirm it is genuine, call us at {BRAND.phone}. We never ask for payment through a link.</p>
+      )}
       {!shared && <p className="muted small no-print">To save a PDF, choose “Save as PDF” as the printer in the print window.</p>}
 
       <article className="proposal">
@@ -70,7 +76,7 @@ export default function Proposal({ quote: initial, shared = false }) {
           <div className="right small">
             <div>{BRAND.phone}</div>
             <div>{BRAND.email}</div>
-            <div>{BRAND.license}</div>
+            {BRAND.licenseNumber && <div>Miami-Dade Certificate of Competency #{BRAND.licenseNumber} (Painting)</div>}
           </div>
         </header>
 
@@ -106,7 +112,8 @@ export default function Proposal({ quote: initial, shared = false }) {
               {price.adjustments.map((a, i) => (
                 <tr key={i}><td colSpan="2">{a.label}</td><td className="num">{money(a.amount)}</td></tr>
               ))}
-              {price.minimumApplied && <tr><td colSpan="2">Minimum job charge applies</td><td className="num">{money0(RULES.minimumJob)}</td></tr>}
+              {price.minimumApplied && <tr><td colSpan="2">Minimum job charge applies</td><td className="num">{money(RULES.minimumJob)}</td></tr>}
+              {price.travel && <tr><td colSpan="2">{price.travel.label}</td><td className="num">{money(price.travel.amount)}</td></tr>}
               <tr className="grand"><td colSpan="2">Total</td><td className="num">{money0(price.total)}</td></tr>
             </tfoot>
           </table>
@@ -123,6 +130,17 @@ export default function Proposal({ quote: initial, shared = false }) {
           </div>
         </section>
 
+        {quote.pre1978 && (
+          <section>
+            <h3>Lead-safe work</h3>
+            <p>
+              Your home was built before 1978 and may have lead-based paint.
+              {BRAND.epaFirmNumber ? ` We are an EPA Lead-Safe Certified Firm (#${BRAND.epaFirmNumber}).` : ''} We follow lead-safe work
+              practices, and before work starts we will give you the EPA pamphlet “Renovate Right.”
+            </p>
+          </section>
+        )}
+
         {quote.notes && (
           <section>
             <h3>Notes</h3>
@@ -135,10 +153,19 @@ export default function Proposal({ quote: initial, shared = false }) {
           <ul className="small">
             <li>Prices are valid for {RULES.validDays} days from the proposal date.</li>
             <li>Paint colors are chosen by the client before work begins. Color changes after the start may cost extra.</li>
-            <li>Work not listed above (wood rot, drywall replacement, wallpaper removal) is quoted separately.</li>
+            <li>Work not listed above is quoted separately, including wood rot, drywall replacement and wallpaper removal. If we find hidden damage, we stop and give you a written price before doing more.</li>
+            <li>Your deposit is applied to the total. If we cancel, we refund it in full.</li>
+            <li>The total includes all taxes on materials. No sales tax is added to this price.</li>
+            <li>We carry general liability and workers' compensation insurance. Certificates are available on request, including for your condo association.</li>
             <li>Work may be rescheduled for rain or named storms at no cost to either party.</li>
           </ul>
         </section>
+
+        {BRAND.lienNotice && price.total > LIEN_NOTICE_THRESHOLD && (
+          <section className="lien">
+            <p>{BRAND.lienNotice}</p>
+          </section>
+        )}
 
         <section className="p-sign">
           <div><span className="line" /><small>Client signature and date</small></div>

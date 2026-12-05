@@ -10,7 +10,7 @@ Palmetto Coat Painting Co. is a fictional business. See [../docs/problem.md](../
 - **New quote:** client details, rooms (size, doors, windows, surfaces, condition), stucco exterior, travel zone, rush, discounts and notes, with the price updating as you type.
 - **Proposal:** a branded page with scope, itemized prices, deposit, timeline, terms and signature lines.
 - **PDF:** the Download PDF button opens the print window; choose "Save as PDF".
-- **Client link:** Copy client link creates a link that opens the same proposal on any device, read-only. The quote is packed into the link itself, so nothing is uploaded.
+- **Client link:** Copy client link creates a link that opens the same proposal on any device, read-only. The quote is packed into the link itself, so nothing is uploaded. Only the client's name goes in the link (no phone, email or address), and the shared page tells the client to call to confirm it is genuine.
 - **Resources:** every link the project relies on, linked from the header and footer.
 
 Quotes are stored in the browser's local storage. They don't sync between devices, and clearing the browser's data deletes them.
@@ -33,7 +33,11 @@ Open the address it prints (usually http://localhost:5173).
 npm test
 ```
 
-Runs the 12 pricing engine tests in `src/pricing/engine.test.js`.
+Runs the 16 pricing engine tests in `src/pricing/engine.test.js`.
+
+## Before using it with real clients
+
+Fill in `src/brand.js`: company details, the Miami-Dade certificate of competency number, the EPA lead-safe firm number if certified, and the Florida lien law notice (s. 713.015) for jobs over $2,500, whose exact text should come from a lawyer. The app warns you on each proposal until the required items are set.
 
 ## Change the prices
 

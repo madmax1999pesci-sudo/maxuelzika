@@ -46,9 +46,26 @@ describe('priceQuote', () => {
   });
   it('applies rush, repeat discount, extra discount and travel on the subtotal', () => {
     const q = priceQuote({ ...base, rush: true, repeatCustomer: true, extraDiscountPct: 5, zone: 'B' });
-    // 1276.5 + 191.48 − 63.83 − 63.83 + 75 = 1415.32 → 1415
-    expect(q.adjustments.map((a) => a.amount)).toEqual([191.48, -63.83, -63.83, 75]);
+    // 1276.5 + 191.48 − 63.83 − 63.83 = 1340.32; + 75 travel = 1415.32 → 1415
+    expect(q.adjustments.map((a) => a.amount)).toEqual([191.48, -63.83, -63.83]);
+    expect(q.travel.amount).toBe(75);
     expect(q.total).toBe(1415);
+  });
+  it('adds travel on top of the minimum job, not inside it', () => {
+    // 638.25 → raised to 950, then + 200 zone C = 1150
+    const q = priceQuote({ ...base, rooms: [room()], zone: 'C' });
+    expect(q.minimumApplied).toBe(true);
+    expect(q.total).toBe(1150);
+  });
+  it('adds the lead-safe surcharge on interior work for pre-1978 homes', () => {
+    // 1276.5 × 0.15 = 191.475 → 191.48; 1276.5 + 191.48 = 1467.98 → 1470
+    const q = priceQuote({ ...base, pre1978: true });
+    expect(q.adjustments[0].amount).toBe(191.48);
+    expect(q.total).toBe(1470);
+    // small job: 638.25 × 0.15 = 95.74 → $150 floor
+    expect(priceQuote({ ...base, rooms: [room()], pre1978: true }).adjustments[0].amount).toBe(150);
+    // exterior only: no surcharge
+    expect(priceQuote({ rooms: [], pre1978: true, exterior: { enabled: true, sqft: 1000 } }).adjustments).toEqual([]);
   });
   it('caps the extra discount at 10%', () => {
     const q = priceQuote({ ...base, extraDiscountPct: 40 });
@@ -62,11 +79,28 @@ describe('priceQuote', () => {
   });
   it('returns zero for an empty quote', () => {
     expect(priceQuote({ rooms: [] }).total).toBe(0);
+    const q = priceQuote({ rooms: [], rush: true, zone: 'C', exterior: { enabled: true, sqft: 0 } });
+    expect([q.total, q.adjustments.length, q.travel]).toEqual([0, 0, null]);
   });
   it('adds exterior stucco and pressure washing', () => {
+    // 1000 × 3.25 = 3250; 1000 × 0.25 = 250
     const q = priceQuote({ rooms: [], exterior: { enabled: true, sqft: 1000, pressureWash: true } });
-    expect(q.lines.map((l) => l.amount)).toEqual([2750, 250]);
-    expect(q.total).toBe(3000);
+    expect(q.lines.map((l) => l.amount)).toEqual([3250, 250]);
+    expect(q.total).toBe(3500);
+  });
+  it('applies the condition multiplier to the stucco line only', () => {
+    // 1000 × 3.25 × 1.35 = 4387.5; washing stays 250; total 4637.5 → 4640 (rounds half up to $5)
+    const q = priceQuote({ rooms: [], exterior: { enabled: true, sqft: 1000, pressureWash: true, condition: 'poor' } });
+    expect(q.lines.map((l) => l.amount)).toEqual([4387.5, 250]);
+    expect(q.total).toBe(4640);
+  });
+  it('survives malformed quotes from crafted links', () => {
+    expect(priceQuote({ rooms: 'oops' }).total).toBe(0);
+    expect(priceQuote({ rooms: [null, 5, 'x'] }).total).toBe(0);
+    expect(priceQuote(null).total).toBe(0);
+    expect(priceQuote({ rooms: [room({ name: 42 })] }).lines[0].label).toBe('Room 1');
+    const huge = priceQuote({ rooms: [room({ length: 1e308, width: 1e308, height: 1e308 })] });
+    expect(Number.isFinite(huge.total)).toBe(true);
   });
 });
 
