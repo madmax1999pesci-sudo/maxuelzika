@@ -1,0 +1,8 @@
+# Netlify reads this file and builds the app in app/ with no extra settings.
+[build]
+  base = "app"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
